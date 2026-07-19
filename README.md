@@ -9,9 +9,9 @@ Ask questions in plain English → get SQL, results, and charts instantly.
 pip install -r requirements.txt
 ```
 
-### Step 2 — Get free Gemini API key
-Go to: https://aistudio.google.com
-Click "Get API Key" → Create → Copy it
+### Step 2 — Get free Groq API key
+Go to: https://console.groq.com/keys
+Click "Create API Key" → Create → Copy it
 
 ### Step 3 — Run
 ```
@@ -46,5 +46,5 @@ querymind/
 ---
 
 ## Resume bullets
-- Built QueryMind, a Text-to-SQL engine using Gemini 1.5 Flash — converts NL questions to validated SQLite queries with self-healing error correction loop
+- Built QueryMind, a Text-to-SQL engine using Groq AI — converts NL questions to validated SQLite queries with self-healing error correction loop
 - Auto-generates Plotly charts (line/bar/pie) based on result type; supports user CSV upload; deployed on Streamlit
