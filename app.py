@@ -8,9 +8,9 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import sqlite3, os, json
+import os, json
 from src.sql_engine import SQLEngine
-from src.db_loader import load_sample_db, load_csv_to_db
+from src.db_loader import load_sample_mysql_db
 
 def auto_chart(df: pd.DataFrame, question: str):
     """
@@ -151,7 +151,7 @@ st.markdown("""
 
 # ── Session state ─────────────────────────────────────────────
 if 'engine'  not in st.session_state: st.session_state.engine  = None
-if 'db_path' not in st.session_state: st.session_state.db_path = None
+if 'db_config' not in st.session_state: st.session_state.db_config = None
 if 'history' not in st.session_state: st.session_state.history = []
 if 'schema'  not in st.session_state: st.session_state.schema  = ""
 
@@ -165,34 +165,40 @@ with st.sidebar:
         help="Free from: console.groq.com"
     )
 
-    st.subheader("📂 Data Source")
-    data_source = st.radio(
-        "Choose data source",
-        ["Sample E-commerce DB", "Upload CSV file"],
-        label_visibility="collapsed"
-    )
+    st.subheader("🗄️ MySQL Settings")
+    pg_host = st.text_input("Host", value="localhost")
+    pg_port = st.text_input("Port", value="3306")
+    pg_user = st.text_input("Username", value="root")
+    pg_password = st.text_input("Password", type="password")
+    pg_dbname = st.text_input("Database", value="ecommercedb")
 
-    if data_source == "Upload CSV file":
-        csv_file = st.file_uploader("Upload CSV", type=['csv'])
-        table_name = st.text_input("Table name", value="my_data")
-        if csv_file and st.button("Load CSV"):
-            with st.spinner("Loading CSV into database..."):
-                db_path = load_csv_to_db(csv_file, table_name)
-                st.session_state.db_path = db_path
-                st.success(f"✅ Loaded as table: {table_name}")
-
-    if api_key:
-        if st.button("🚀 Initialize QueryMind", use_container_width=True):
-            with st.spinner("Setting up database and AI engine..."):
+    if st.button("🌱 Create/Load Sample Data"):
+        if not pg_password:
+            st.warning("Please enter your MySQL password.")
+        else:
+            with st.spinner(f"Creating database '{pg_dbname}' and loading data..."):
                 try:
-                    if not st.session_state.db_path:
-                        # Load sample e-commerce DB
-                        db_path = load_sample_db()
-                        st.session_state.db_path = db_path
+                    load_sample_mysql_db(pg_host, pg_port, pg_user, pg_password, pg_dbname)
+                    st.success(f"✅ Sample data loaded into '{pg_dbname}'!")
+                except Exception as e:
+                    st.error(f"Failed to create DB: {str(e)}")
+
+    if api_key and pg_host and pg_user and pg_password and pg_dbname:
+        if st.button("🚀 Initialize QueryMind", use_container_width=True):
+            with st.spinner("Connecting to MySQL and setting up AI engine..."):
+                try:
+                    db_config = {
+                        "host": pg_host,
+                        "port": pg_port,
+                        "user": pg_user,
+                        "password": pg_password,
+                        "database": pg_dbname
+                    }
+                    st.session_state.db_config = db_config
 
                     engine = SQLEngine(
                         api_key=api_key,
-                        db_path=st.session_state.db_path
+                        db_config=db_config
                     )
                     st.session_state.engine = engine
                     st.session_state.schema = engine.get_schema_description()
@@ -222,7 +228,7 @@ if not st.session_state.engine:
     col1, col2, col3 = st.columns(3)
     for col, num, title, desc in [
         (col1, "1", "🔑 Add API Key", "Enter Groq API key in sidebar"),
-        (col2, "2", "🗄️ Choose Data", "Use sample DB or upload your CSV"),
+        (col2, "2", "🗄️ Connect DB", "Enter your MySQL credentials"),
         (col3, "3", "🚀 Initialize", "Click Initialize QueryMind"),
     ]:
         with col:
