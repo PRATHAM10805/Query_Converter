@@ -1,50 +1,278 @@
-# 🧠 QueryMind — Natural Language to SQL Engine
+# 🚀 QueryMind
+### AI-Powered Natural Language to SQL Engine
 
-Ask questions in plain English → get SQL, results, and charts instantly.
+<p align="center">
 
-## Setup — 3 steps
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
+![SQLite](https://img.shields.io/badge/SQLite-Database-green)
+![Groq](https://img.shields.io/badge/Groq-LLM-orange)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-### Step 1 — Install libraries
+</p>
+
+---
+
+## 📌 Overview
+
+QueryMind is an AI-powered Text-to-SQL engine that enables users to query databases using natural language.
+
+Instead of writing SQL manually, simply ask questions in English such as:
+
+> Which customers generated the highest revenue?
+
+QueryMind converts the request into optimized SQL using Groq LLM, validates the generated query, automatically fixes SQL errors using a self-healing pipeline, executes it on SQLite, and visualizes the results with interactive Plotly charts.
+
+---
+
+# ✨ Features
+
+- 🧠 Natural Language → SQL Conversion
+- ⚡ Powered by Groq LLM
+- 🔄 Self-Healing SQL Correction
+- 📊 Automatic Chart Generation
+- 📁 Upload Your Own CSV Files
+- 🗃️ SQLite Database Support
+- 📈 Interactive Plotly Dashboards
+- 🌐 Streamlit Web Interface
+- ⚡ Fast Query Execution
+
+---
+
+# 🏗 System Architecture
+
 ```
+
+┌────────────────────┐
+│ Natural Language   │
+└─────────┬──────────┘
+│
+▼
+┌────────────────────┐
+│ Groq LLM │
+└─────────┬──────────┘
+│
+▼
+┌────────────────────┐
+│ SQL Generation │
+└─────────┬──────────┘
+│
+▼
+┌────────────────────┐
+│ SQL Validation │
+└─────────┬──────────┘
+│
+▼
+┌────────────────────┐
+│ Self-Healing Loop │
+└─────────┬──────────┘
+│
+▼
+┌────────────────────┐
+│ SQLite Database │
+└─────────┬──────────┘
+│
+▼
+┌────────────────────┐
+│ Plotly Charts │
+└────────────────────┘
+
+```
+
+---
+
+# 📂 Project Structure
+
+```text
+QueryMind
+│
+├── app.py
+│
+├── src
+│   ├── sql_engine.py
+│   ├── db_loader.py
+│
+├── data
+│   └── ecommerce.db
+│
+├── assets
+│   ├── screenshots
+│   ├── architecture.png
+│   └── workflow.gif
+│
+├── requirements.txt
+│
+└── README.md
+```
+
+---
+
+# ⚙ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/PRATHAM10805/Query_Converter.git
+cd Query_Converter
+```
+
+### Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### Step 2 — Get free Groq API key
-Go to: https://console.groq.com/keys
-Click "Create API Key" → Create → Copy it
+### Create Groq API Key
 
-### Step 3 — Run
+Visit:
+
+https://console.groq.com/keys
+
+Create an API Key.
+
+Set it inside your environment.
+
+```bash
+GROQ_API_KEY=your_api_key
 ```
+
+### Run Application
+
+```bash
 streamlit run app.py
 ```
-Open: http://localhost:8501
 
 ---
 
-## Project structure
+# 💬 Example Queries
+
 ```
-querymind/
-├── app.py              ← Streamlit UI
-├── src/
-│   ├── sql_engine.py   ← NL→SQL with self-healing
-│   └── db_loader.py    ← Sample DB + CSV loader
-├── data/
-│   └── ecommerce.db    ← Auto-created on first run
-└── requirements.txt
+Show top 10 customers
+
+Monthly revenue
+
+Highest selling category
+
+Cancelled orders last month
+
+Average delivery time
+
+Products with highest profit
+
+Top sellers
 ```
 
 ---
 
-## Sample questions to try
-- Show me top 10 customers by total order value
-- Which product category has the most sales?
-- What is the monthly revenue trend for 2023?
-- How many orders were cancelled last month?
-- Which sellers have the highest rating?
-- Average delivery time by city?
+# 📊 Workflow
+
+Natural Language
+
+↓
+
+Groq AI
+
+↓
+
+SQL Generation
+
+↓
+
+Validation
+
+↓
+
+Self-Healing
+
+↓
+
+SQLite
+
+↓
+
+Plotly Dashboard
 
 ---
 
-## Resume bullets
-- Built QueryMind, a Text-to-SQL engine using Groq AI — converts NL questions to validated SQLite queries with self-healing error correction loop
-- Auto-generates Plotly charts (line/bar/pie) based on result type; supports user CSV upload; deployed on Streamlit
+# 📸 Screenshots
+
+## Home Page
+
+(Add Screenshot)
+
+---
+
+## Generated SQL
+
+(Add Screenshot)
+
+---
+
+## Dashboard
+
+(Add Screenshot)
+
+---
+
+# 🛠 Technology Stack
+
+Python
+
+Groq API
+
+SQLite
+
+Streamlit
+
+Plotly
+
+Pandas
+
+SQLAlchemy
+
+---
+
+# 🚀 Future Improvements
+
+- Multi-database support
+
+- PostgreSQL
+
+- MySQL
+
+- SQL Server
+
+- Chat History
+
+- Voice Queries
+
+- Authentication
+
+- Docker Deployment
+
+- RAG for Enterprise Databases
+
+---
+
+# 📈 Resume Highlights
+
+✔ Built an AI-powered Text-to-SQL Engine using Groq LLM
+
+✔ Implemented self-healing SQL generation pipeline
+
+✔ Developed automatic visualization engine using Plotly
+
+✔ Designed interactive Streamlit application
+
+✔ Enabled dynamic CSV upload and database generation
+
+---
+
+# 👨‍💻 Author
+
+Pratham Mehta
+
+AI Engineer | Machine Learning | Generative AI
+
+GitHub:
+https://github.com/PRATHAM10805
